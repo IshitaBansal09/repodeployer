@@ -24,8 +24,14 @@ COPY package*.json .
 
 RUN npm install
 
+#executable permission dena hai hmain main.sh ko, tbhi toh ye script run kr payega
+RUN chmod +x main.sh    
+RUN chmod +x script.js
 
 
 # ab jb ye ssari cheezein install ho jayegi, hm ek script ko run krege (main.sh, jo ek shell script hai), jaise hi ye docker container up and running ho, ye shell script run kr jaye 
 # matlab jb bhi hmara container up and running hoga, ye main.sh automatically execute kr jayegi
 ENTRYPOINT [ "/home/app/main.sh" ]
+
+# hmne ye jo Dockerfile bnai h isko docker image bolte hai, or ab hm isko AWS ECR(Elastic container registry) pr push krna chahte hai, taki hm apne docker container ko AWS pr run kr paye, toh AWS ECR pr push krne ke liye hmein is Dockerfile ki ek docker image bnani pdegi, or uske baad us image ko AWS ECR pr push krna pdega, toh docker image banane ke liye hmein terminal pr jaake ye command run krna
+# AWS ECR => ek tarah ka github hai, for images 
